@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Animated Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Optional: Link to an animation library like AOS or GSAP -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        /* Basic Resets & Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+    background-color: #1a1a2e; /* Dark background */
+    color: #e0e0e0; /* Light text */
+    overflow-x: hidden; /* Prevent horizontal scroll from animations */
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+a {
+    color: #8be9fd;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+a:hover {
+    color: #50fa7b;
+}
+
+h1, h2, h3 {
+    color: #f8f8f2;
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #bd93f9;
+    color: #282a36;
+    padding: 12px 25px;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #ff79c6;
+    transform: translateY(-3px);
+}
+
+/* Header & Navigation */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #282a36;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.logo a {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #ff79c6;
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav ul li {
+    margin-left: 30px;
+}
+
+.main-nav ul li a {
+    font-size: 1.1em;
+    color: #f8f8f2;
+    position: relative;
+}
+
+.main-nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    display: block;
+    margin-top: 5px;
+    right: 0;
+    background: #50fa7b;
+    transition: width 0.3s ease;
+}
+
+.main-nav ul li a:hover::after {
+    width: 100%;
+    left: 0;
+    background: #50fa7b;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(45deg, #1a1a2e, #16213e, #0f3460);
+    overflow: hidden; /* For particles or background animations */
+}
+
+.hero-content {
+    z-index: 1;
+    position: relative;
+}
+
+.hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.hero h1 .highlight {
+    color: #50fa7b;
+}
+
+.hero p {
+    font-size: 1.5em;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+/* Intro Animations (CSS Keyframes) */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes revealBtn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in-text {
+    animation: fadeIn 1.2s ease-out forwards;
+}
+
+.slide-up-text {
+    animation: slideUp 1.2s ease-out forwards 0.5s; /* Delay for sequential animation */
+    opacity: 0; /* Start hidden */
+}
+
+.reveal-btn {
+    animation: revealBtn 1s ease-out forwards 1s; /* Delay */
+    opacity: 0; /* Start hidden */
+}
+
+/* About Section */
+.about-me {
+    padding: 80px 0;
+    background-color: #0f3460;
+    text-align: center;
+}
+
+.about-me h2 {
+    font-size: 2.5em;
+    margin-bottom: 40px;
+}
+
+.skill-bars {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.skill {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: conic-gradient(#ff79c6 var(--skill-level), #44475a 0deg);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 1.1em;
+    color: #f8f8f2;
+    position: relative;
+    /* Animation for skill bar fill (more advanced, often done with JS or SVG) */
+}
+/* You'd likely use JS for animating --skill-level on scroll or GSAP for a more robust solution */
+
+
+/* Portfolio Grid */
+.portfolio-grid {
+    padding: 80px 0;
+    background-color: #16213e;
+    text-align: center;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px;
+}
+
+.portfolio-grid h2 {
+    grid-column: 1 / -1; /* Span across all columns */
+    font-size: 2.5em;
+}
+
+.project-item {
+    background-color: #282a36;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.project-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+.project-item img {
+    max-width: 100%;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.project-item:hover img {
+    transform: scale(1.03);
+}
+
+.project-item h3 {
+    color: #bd93f9;
+    font-size: 1.6em;
+}
+
+.project-item p {
+    font-size: 0.95em;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+}
+
+.view-project-btn {
+    background-color: #8be9fd;
+    color: #282a36;
+    padding: 8px 18px;
+    font-size: 0.9em;
+}
+
+/* Contact Section */
+.contact-me {
+    padding: 80px 0;
+    background-color: #0f3460;
+    text-align: center;
+}
+
+.contact-me h2 {
+    font-size: 2.5em;
+}
+
+.contact-me p {
+    margin-bottom: 30px;
+}
+
+.social-links {
+    margin-top: 30px;
+}
+
+.social-links a {
+    margin: 0 15px;
+    font-size: 1.2em;
+}
+
+/* Footer */
+.main-footer {
+    background-color: #282a36;
+    text-align: center;
+    padding: 30px 0;
+    color: #999;
+    font-size: 0.9em;
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        padding: 15px 20px;
+    }
+
+    .main-nav ul {
+        flex-direction: column;
+        margin-top: 15px;
+    }
+
+    .main-nav ul li {
+        margin: 10px 0;
+    }
+
+    .hero h1 {
+        font-size: 2.5em;
+    }
+
+    .hero p {
+        font-size: 1.2em;
+    }
+
+    .skill-bars {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+    </style>
+</head>
+<body>
+    <!-- Header with Navigation -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="#">Your Name/Logo</a>
+        </div>
+        <nav class="main-nav">
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#work">Work</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section (Intro Animation) -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="fade-in-text">Hi, I'm <span class="highlight">Your Name</span>.</h1>
+            <p class="slide-up-text">I bring ideas to life through animation & design.</p>
+            <a href="#work" class="btn reveal-btn">View My Work</a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-me" data-aos="fade-up">
+        <div class="container">
+            <h2>About Me</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+            <div class="skill-bars">
+                <!-- Example skill bar with CSS animation -->
+                <div class="skill" style="--skill-level: 90%;"><span>Animation</span></div>
+                <div class="skill" style="--skill-level: 80%;"><span>Motion Graphics</span></div>
+                <div class="skill" style="--skill-level: 70%;"><span>UI/UX</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work/Projects Section -->
+    <section id="work" class="portfolio-grid">
+        <div class="container">
+            <h2>My Work</h2>
+            <div class="project-item" data-aos="zoom-in" data-aos-delay="100">
+                <img src="https://via.placeholder.com/400x300/FF5733/FFFFFF?text=Project+1" alt="Project 1">
+                <h3>Project Title One</h3>
+                <p>Short description of the project.</p>
+                <a href="#" class="view-project-btn">View Project</a>
+            </div>
+            <div class="project-item" data-aos="zoom-in" data-aos-delay="200">
+                <img src="https://via.placeholder.com/400x300/33FF57/FFFFFF?text=Project+2" alt="Project 2">
+                <h3>Project Title Two</h3>
+                <p>Short description of the project.</p>
+                <a href="#" class="view-project-btn">View Project</a>
+            </div>
+            <!-- More project items -->
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-me" data-aos="fade-up">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p>I'm always open to new opportunities and collaborations!</p>
+            <a href="mailto:your.email@example.com" class="btn contact-btn">Send Me an Email</a>
+            <div class="social-links">
+                <a href="#" target="_blank">LinkedIn</a>
+                <a href="#" target="_blank">Vimeo</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>&copy; 2023 Your Name. All rights reserved.</p>
+    </footer>
+
+    <!-- JavaScript for animations and interactivity -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1200, // global duration for AOS animations
+            once: true,    // whether animation should happen only once - while scrolling down
+        });
+    </script>
+    <script src="script.js"></script>
+    <script>// Example for a simple hover animation on portfolio items using JS (less common for simple things, but shows the principle)
+document.querySelectorAll('.project-item').forEach(item => {
+    item.addEventListener('mouseenter', () => {
+        // You could add more complex animations here with GSAP
+        // For now, CSS transitions handle most hover effects.
+        console.log('Hovered over project: ' + item.querySelector('h3').textContent);
+    });
+});
+
+// Smooth scrolling for navigation links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+            behavior: 'smooth'
+        });
+    });
+});
+
+// You could add more advanced JS for:
+// - Parallax effects
+// - Custom cursors
+// - Interactive background elements (e.g., particles.js)
+// - Dynamic loading of project details
+// - A "back to top" button with animation</script>
+</body>
+</html>
